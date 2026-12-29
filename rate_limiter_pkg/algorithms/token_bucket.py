@@ -1,8 +1,7 @@
 from time import time, sleep
-from rate_limiter_pkg.rate_limiter import RateLimiter
 
 
-class TokenBucket(RateLimiter):
+class TokenBucket():
     def __init__(self, capacity: int, refill_rate: int) -> None:
 
         self.capacity: int = capacity

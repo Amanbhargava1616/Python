@@ -1,9 +1,8 @@
 from time import time, sleep
 from collections import deque
-from rate_limiter_pkg.rate_limiter import RateLimiter
 
 
-class LeakyBucket(RateLimiter):
+class LeakyBucket():
 
     def __init__(self, capacity: int, leak_rate: int) -> None:
 
@@ -16,8 +15,8 @@ class LeakyBucket(RateLimiter):
 
         now = time()
 
-        # If the elapsed time is large enough, the leaked request count may exceed
-        # the number of requests in the bucket. In that case, empty the bucket.
+        # If the elapsed time is large enough, the leaked request count may exceed the number of requests in the bucket.
+        # In that case, empty the bucket.
         leaked_req_count = min(int((now - self.last_leak) * self.leak_rate), len(self.bucket))
 
         # remove leaked requests

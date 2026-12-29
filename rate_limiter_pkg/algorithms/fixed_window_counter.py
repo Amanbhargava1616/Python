@@ -1,8 +1,7 @@
 from time import time, sleep
-from rate_limiter_pkg.rate_limiter import RateLimiter
 
 
-class FixedWindowCounter(RateLimiter):
+class FixedWindowCounter():
 
     def __init__(self, allowed_req_count: int, window_size: int) -> None:
 
